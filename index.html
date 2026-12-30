@@ -13,12 +13,16 @@
     .art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     .fallback{display:none;color:#f5f5f5;font:900 clamp(2.2rem,9vw,7rem)/.9 Arial,sans-serif;letter-spacing:.12em;text-align:center}
     .fallback small{display:block;margin-top:1.2rem;color:#9a9a9a;font:500 11px/1.5 Arial,sans-serif;letter-spacing:.22em}
+    .download{position:fixed;z-index:2;left:50%;bottom:clamp(22px,5vh,56px);transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;min-width:210px;padding:16px 30px;border:1px solid rgba(255,255,255,.85);background:#f5f5f5;color:#080808;text-decoration:none;font:800 13px/1 Arial,sans-serif;letter-spacing:.2em;transition:background .2s,color .2s,border-color .2s}
+    .download:hover{background:#151515;color:#fff;border-color:#fff}
+    .download:focus-visible{outline:3px solid #fff;outline-offset:5px}
   </style>
 </head>
 <body>
   <main>
     <img class="art" alt="Black Ridge artwork" fetchpriority="high">
     <div class="fallback">BLACK RIDGE<small>ARTWORK COULD NOT BE LOADED</small></div>
+    <a class="download" href="/Black%20Ridge.zip" download="Black Ridge.zip">DOWNLOAD GAME</a>
   </main>
   <script>
     const artwork = document.querySelector('.art');
