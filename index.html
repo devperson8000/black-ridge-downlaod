@@ -17,9 +17,34 @@
 </head>
 <body>
   <main>
-    <img class="art" src="/image.webp" alt="Black Ridge artwork" fetchpriority="high"
-      onerror="this.style.display='none';document.querySelector('.fallback').style.display='block'">
+    <img class="art" alt="Black Ridge artwork" fetchpriority="high">
     <div class="fallback">BLACK RIDGE<small>ARTWORK COULD NOT BE LOADED</small></div>
   </main>
+  <script>
+    const artwork = document.querySelector('.art');
+    const fallback = document.querySelector('.fallback');
+    const showFallback = () => {
+      artwork.style.display = 'none';
+      fallback.style.display = 'block';
+    };
+
+    // The uploaded file is PNG data named image.webp. Give its bytes the
+    // correct MIME type before assigning it to the image element.
+    fetch('/image.webp')
+      .then(response => {
+        if (!response.ok) throw new Error('Artwork request failed');
+        return response.blob();
+      })
+      .then(source => {
+        const imageUrl = URL.createObjectURL(new Blob([source], { type: 'image/png' }));
+        artwork.addEventListener('load', () => URL.revokeObjectURL(imageUrl), { once: true });
+        artwork.addEventListener('error', () => {
+          URL.revokeObjectURL(imageUrl);
+          showFallback();
+        }, { once: true });
+        artwork.src = imageUrl;
+      })
+      .catch(showFallback);
+  </script>
 </body>
 </html>
