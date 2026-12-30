@@ -5,8 +5,13 @@ A simple static website:
 - Download button in the top-right corner.
 - Separate `/download/` page with a ZIP download card.
 
-Static assets:
-- `public/images/black-ridge.webp`
-- `public/black-ridge.zip`
+## Required files
 
-Deploy on Vercel from the repository root with no build command and no output directory.
+Add these two files at the repository root:
+
+- `images/black-ridge.webp` — the original Black Ridge artwork.
+- `black-ridge.zip` — the ZIP download.
+
+The homepage and download page already reference these exact paths. Vercel is connected to the `main` branch and will automatically deploy when you commit the files.
+
+No build command or output directory is required.
